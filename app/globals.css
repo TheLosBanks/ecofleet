@@ -1,26 +1,30 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-montserrat);
+  --font-sans: var(--font-inter);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@theme {
+  /* EcoFleet official palette */
+  --color-blue: #1f4c8f;
+  --color-blue-800: #173a6d;
+  --color-blue-950: #0f2747;
+  --color-orange: #f58245;
+  --color-orange-600: #e06a2c;
+  --color-charcoal: #1a1a1a;
+  --color-gray: #e9ecef;
+  --color-gray-200: #dde1e6;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--color-blue-950);
+  overscroll-behavior-y: none;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  color: var(--color-charcoal);
+  overscroll-behavior-y: none;
 }
