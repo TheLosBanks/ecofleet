@@ -55,9 +55,15 @@ export default function ContactForm() {
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="grid gap-1.5 text-sm font-semibold">
+          Phone
+          <input name="phone" type="tel" autoComplete="tel" className={field} placeholder="(555) 555-0100" />
+        </label>
+        <label className="grid gap-1.5 text-sm font-semibold">
           Organization
           <input name="organization" className={field} placeholder="Company / agency" />
         </label>
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2">
         <label className="grid gap-1.5 text-sm font-semibold">
           Industry
           <select name="industry" defaultValue="" className={field}>
@@ -66,7 +72,21 @@ export default function ContactForm() {
             <option>Other</option>
           </select>
         </label>
+        <label className="grid gap-1.5 text-sm font-semibold">
+          Locations
+          <select name="locations" defaultValue="" className={field}>
+            <option value="" disabled>Number of sites</option>
+            <option>1 location</option>
+            <option>2–5 locations</option>
+            <option>6–20 locations</option>
+            <option>21+ locations</option>
+          </select>
+        </label>
       </div>
+      <label className="grid gap-1.5 text-sm font-semibold">
+        Primary fleet challenge
+        <input name="challenge" className={field} placeholder="e.g. vendor sprawl, uptime, reporting visibility" />
+      </label>
       <label className="grid gap-1.5 text-sm font-semibold">
         Tell us about your operation
         <textarea name="message" rows={4} className={field} placeholder="Fleet size, locations, and the operational challenges you're looking to solve." />
@@ -80,7 +100,7 @@ export default function ContactForm() {
       </button>
       {status === "error" && (
         <p className="text-center text-sm font-semibold text-red-600">
-          Something went wrong — please call {BRAND.phone} instead.
+          Something went wrong. Please call {BRAND.phone} instead.
         </p>
       )}
     </form>

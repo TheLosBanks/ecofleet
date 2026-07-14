@@ -7,7 +7,7 @@ export const BRAND = {
   primaryMessage: "Fleet Operations, Simplified.",
   promise: "One Partner. One System. Simplified Fleet Operations.",
   position: "Fleet Operations Partner",
-  // Placeholders — swap for real details when the client provides them.
+  // Placeholders: swap for real details when the client provides them.
   phone: "(555) 555-0100",
   phoneHref: "tel:+15555550100",
   email: "hello@ecofleet.com",
@@ -32,7 +32,7 @@ export const NAV = [
   { label: "Contact", href: "/contact" },
 ] as const;
 
-// The EcoFleet System™ — the spine of the brand.
+// The EcoFleet System™ is the spine of the brand.
 export const SYSTEM = [
   {
     key: "CLEAN",
@@ -61,7 +61,7 @@ export const WHY = [
   },
   {
     title: "Embedded Partnership",
-    body: "We operate as an extension of your team — not another vendor.",
+    body: "We operate as an extension of your team, not another vendor.",
   },
   {
     title: "Built for Scale",

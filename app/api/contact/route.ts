@@ -13,8 +13,11 @@ export async function POST(request: Request) {
 
   const name = (body.name || "").slice(0, 200).trim();
   const email = (body.email || "").slice(0, 200).trim();
+  const phone = (body.phone || "").slice(0, 60).trim();
   const organization = (body.organization || "").slice(0, 200).trim();
   const industry = (body.industry || "").slice(0, 120).trim();
+  const locations = (body.locations || "").slice(0, 60).trim();
+  const challenge = (body.challenge || "").slice(0, 500).trim();
   const message = (body.message || "").slice(0, 3000).trim();
 
   if (!name || !email) {
@@ -39,11 +42,14 @@ export async function POST(request: Request) {
           ``,
           `Name: ${name}`,
           `Email: ${email}`,
-          `Organization: ${organization || "—"}`,
-          `Industry: ${industry || "—"}`,
+          `Phone: ${phone || "(not provided)"}`,
+          `Organization: ${organization || "(not provided)"}`,
+          `Industry: ${industry || "(not provided)"}`,
+          `Locations: ${locations || "(not provided)"}`,
+          `Primary fleet challenge: ${challenge || "(not provided)"}`,
           ``,
           `Message:`,
-          message || "—",
+          message || "(not provided)",
         ].join("\n"),
       }),
     });
@@ -52,7 +58,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "send failed" }, { status: 502 });
     }
   } else {
-    console.log("[contact] (no email configured)", { name, email, organization, industry, message });
+    console.log("[contact] (no email configured)", { name, email, phone, organization, industry, locations, challenge, message });
   }
 
   return NextResponse.json({ ok: true });

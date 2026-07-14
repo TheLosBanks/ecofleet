@@ -11,11 +11,11 @@ const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "EcoFleet | Fleet Operations, Simplified — Your Fleet Operations Partner",
+    default: "EcoFleet | Fleet Operations, Simplified. Your Fleet Operations Partner",
     template: "%s | EcoFleet",
   },
   description:
-    "EcoFleet is a Fleet Operations Partner that helps organizations simplify, manage, and optimize complex fleet operations through integrated washing, maintenance, and support — one partner, one system.",
+    "EcoFleet is a Fleet Operations Partner that helps organizations simplify, manage, and optimize complex fleet operations through integrated washing, maintenance, and support. One partner, one system.",
   openGraph: {
     type: "website",
     locale: "en_US",

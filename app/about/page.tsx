@@ -27,7 +27,7 @@ export default function AboutPage() {
           <p>
             EcoFleet exists to remove that complexity. Through integrated washing,
             maintenance, operational support, and reporting solutions, we become
-            an extension of our clients&apos; teams — improving visibility,
+            an extension of our clients&apos; teams, improving visibility,
             accountability, and performance across the fleet lifecycle.
           </p>
         </div>
@@ -43,7 +43,7 @@ export default function AboutPage() {
             while reducing management burden.
           </p>
           <Link href="/contact" className="mt-8 inline-block rounded-md bg-orange px-7 py-3.5 font-bold text-white transition hover:bg-orange-600">
-            Let&apos;s Talk
+            Schedule a Conversation
           </Link>
         </div>
       </section>

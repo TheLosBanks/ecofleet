@@ -20,7 +20,7 @@ export default function Header() {
           href="/contact"
           className="rounded-md bg-blue px-5 py-2.5 text-sm font-bold text-white transition hover:bg-blue-800"
         >
-          Let&apos;s Talk
+          Schedule a Conversation
         </Link>
       </div>
     </header>

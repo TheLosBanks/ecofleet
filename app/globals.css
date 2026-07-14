@@ -9,7 +9,8 @@
   /* EcoFleet official palette */
   --color-blue: #1f4c8f;
   --color-blue-800: #173a6d;
-  --color-blue-950: #0f2747;
+  /* Ink: official dark-section color from Brand Guidelines v1.0 */
+  --color-blue-950: #0e2647;
   --color-orange: #f58245;
   --color-orange-600: #e06a2c;
   --color-charcoal: #1a1a1a;
@@ -27,4 +28,10 @@ body {
   background: #ffffff;
   color: var(--color-charcoal);
   overscroll-behavior-y: none;
+}
+
+/* Splash dot-pattern drift (R2) */
+@keyframes ef-drift {
+  from { background-position: 0 0; }
+  to { background-position: 340px 340px; }
 }
