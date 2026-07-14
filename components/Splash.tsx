@@ -62,7 +62,7 @@ export default function Splash() {
         <div className="flex justify-center">
           <Logo light className="h-16 sm:h-20" />
         </div>
-        <p className="mt-14 font-display text-xs font-700 uppercase tracking-[0.35em] text-orange sm:text-sm">
+        <p className="mt-8 font-display text-xs font-700 uppercase tracking-[0.35em] text-orange sm:text-sm">
           Fleet Operations Partner
         </p>
         <h1 className="mt-6 font-display text-5xl font-800 leading-[1.04] tracking-tight sm:text-7xl">
