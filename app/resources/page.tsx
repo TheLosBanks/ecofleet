@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
+import Reveal from "@/components/Reveal";
 
 export const metadata: Metadata = {
   title: "Resources",
@@ -23,14 +24,16 @@ export default function ResourcesPage() {
         title="Insights for Better Fleet Operations."
         subtitle="Practical guidance, industry trends, and operational insights designed to help organizations improve fleet performance."
       />
-      <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6">
+      <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28">
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {CATEGORIES.map((c) => (
-            <div key={c.name} className="rounded-xl border border-charcoal/10 bg-white p-6 shadow-sm">
-              <h2 className="font-display text-lg font-700 text-blue">{c.name}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-charcoal/70">{c.body}</p>
-              <p className="mt-4 text-sm font-semibold text-orange">Coming soon</p>
-            </div>
+          {CATEGORIES.map((c, i) => (
+            <Reveal key={c.name} delay={i * 100} className="h-full">
+              <div className="h-full border border-charcoal/10 bg-white p-8 transition hover:border-blue">
+                <h2 className="font-display text-lg font-700 text-blue-950">{c.name}</h2>
+                <p className="mt-3 text-sm leading-relaxed text-charcoal/70">{c.body}</p>
+                <p className="mt-5 font-display text-xs font-700 uppercase tracking-[0.18em] text-orange">Coming soon</p>
+              </div>
+            </Reveal>
           ))}
         </div>
       </div>

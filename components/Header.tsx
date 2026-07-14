@@ -18,7 +18,7 @@ export default function Header() {
         </nav>
         <Link
           href="/contact"
-          className="rounded-md bg-blue px-5 py-2.5 text-sm font-bold text-white transition hover:bg-blue-800"
+          className="hidden bg-blue px-5 py-3 font-display text-xs font-700 uppercase tracking-[0.12em] text-white transition hover:bg-blue-800 sm:inline-block"
         >
           Schedule a Conversation
         </Link>

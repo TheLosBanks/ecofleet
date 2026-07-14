@@ -26,8 +26,8 @@ export default function ContactForm() {
 
   if (status === "sent") {
     return (
-      <div className="rounded-xl border border-blue/20 bg-gray p-8 text-center">
-        <p className="font-display text-2xl font-700 text-blue">Thank you.</p>
+      <div className="border border-blue/20 bg-gray p-8 text-center">
+        <p className="font-display text-2xl font-800 tracking-tight text-blue-950">Thank you.</p>
         <p className="mt-3 text-charcoal/70">
           We&apos;ve received your message and will reach out to learn about your
           operation. For anything time-sensitive, call{" "}
@@ -38,10 +38,10 @@ export default function ContactForm() {
   }
 
   const field =
-    "rounded-md border border-charcoal/20 bg-white px-3.5 py-3 text-base font-normal text-charcoal outline-none focus:border-blue focus:ring-2 focus:ring-blue/15";
+    "border border-charcoal/20 bg-white px-3.5 py-3 text-base font-normal text-charcoal outline-none focus:border-blue focus:ring-2 focus:ring-blue/15";
 
   return (
-    <form onSubmit={handleSubmit} className="grid gap-4 rounded-xl border border-charcoal/10 bg-white p-6 shadow-sm sm:p-8">
+    <form onSubmit={handleSubmit} className="grid gap-4 border border-charcoal/10 bg-white p-6 shadow-[0_30px_60px_-30px_rgba(14,38,71,0.35)] sm:p-8">
       <input type="text" name="company_hp" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="grid gap-1.5 text-sm font-semibold">
@@ -94,7 +94,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="rounded-md bg-orange px-6 py-4 text-base font-bold text-white transition hover:bg-orange-600 disabled:opacity-60"
+        className="bg-orange px-6 py-4 font-display text-sm font-700 uppercase tracking-[0.18em] text-white transition hover:bg-orange-600 disabled:opacity-60"
       >
         {status === "sending" ? "Sending…" : "Schedule a Conversation"}
       </button>
