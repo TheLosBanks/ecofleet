@@ -154,7 +154,7 @@ export default function Home() {
                 <div className="group h-full bg-blue-950 p-10 transition-colors duration-500 hover:bg-[#132f56]">
                   <div className="text-orange">{SYSTEM_ICONS[s.key]}</div>
                   <h3 className="mt-6 font-display text-3xl font-800 tracking-tight">{s.key}</h3>
-                  <p className="mt-3 text-lg leading-relaxed text-white/85">{SYSTEM_OUTCOMES[s.key]}</p>
+                  <p className="mt-3 text-lg leading-relaxed text-white/85 md:min-h-[5.5rem]">{SYSTEM_OUTCOMES[s.key]}</p>
                   <ul className="mt-7 space-y-2 border-t border-white/10 pt-6 text-sm text-white/60">
                     {s.services.map((x) => (
                       <li key={x} className="flex items-center gap-2.5">
