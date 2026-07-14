@@ -7,7 +7,7 @@ export default function Header() {
     <header className="sticky top-0 z-40 border-b border-charcoal/10 bg-white/95 backdrop-blur">
       <div className="mx-auto flex h-18 max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
         <Link href="/" aria-label="EcoFleet home">
-          <Logo />
+          <Logo className="h-11" />
         </Link>
         <nav className="hidden items-center gap-7 text-sm font-semibold text-charcoal/75 lg:flex" aria-label="Primary">
           {NAV.map((n) => (
