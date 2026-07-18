@@ -123,7 +123,23 @@ export default function Splash() {
               {/* Orange brand accent overlapping the image edge */}
               <div aria-hidden="true" className="absolute -left-7 top-14 z-10 h-[3px] w-28 bg-orange" />
 
-              <div className="relative overflow-hidden border border-[#d8d2c6]/25 shadow-[0_60px_110px_-45px_rgba(0,0,0,0.85)]">
+              {/* Hairline edges only where the image stays hard (top/right);
+                  left/bottom melt into the navy via the mask below. */}
+              <div aria-hidden="true" className="absolute inset-x-6 top-0 z-10 h-px bg-[#d8d2c6]/25" />
+              <div aria-hidden="true" className="absolute inset-y-6 right-0 z-10 w-px bg-[#d8d2c6]/25" />
+
+              <div
+                className="relative overflow-hidden"
+                style={{
+                  // Soft fade into the navy on the LEFT and BOTTOM only.
+                  WebkitMaskImage:
+                    "linear-gradient(to right, transparent 0%, black 16%), linear-gradient(to top, transparent 0%, black 16%)",
+                  WebkitMaskComposite: "source-in",
+                  maskImage:
+                    "linear-gradient(to right, transparent 0%, black 16%), linear-gradient(to top, transparent 0%, black 16%)",
+                  maskComposite: "intersect",
+                }}
+              >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/img/hero-dusk-close.png"
@@ -140,30 +156,22 @@ export default function Splash() {
                       "linear-gradient(to top, rgba(14,38,71,0.5) 0%, rgba(14,38,71,0.12) 45%, transparent 70%)",
                   }}
                 />
-                {/* Telemetry layer: one route, a few nodes. Restrained. */}
+                {/* Telemetry: a single quiet signal */}
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 100 100"
                   preserveAspectRatio="none"
-                  className="pointer-events-none absolute inset-0 h-full w-full opacity-50"
+                  className="pointer-events-none absolute inset-0 h-full w-full opacity-35"
                 >
                   <path
-                    d="M6 80 C 24 72, 38 60, 52 55 S 78 44, 94 32"
+                    d="M50 62 C 64 55, 78 46, 92 36"
                     fill="none"
-                    stroke="rgba(245,130,69,0.55)"
-                    strokeWidth="0.4"
-                    strokeDasharray="2.1 1.7"
+                    stroke="rgba(245,130,69,0.5)"
+                    strokeWidth="0.35"
+                    strokeDasharray="2 1.8"
                   />
-                  {[
-                    [6, 80],
-                    [52, 55],
-                    [94, 32],
-                  ].map(([cx, cy], i) => (
-                    <g key={i}>
-                      <circle cx={cx} cy={cy} r="1" fill="rgba(245,130,69,0.9)" />
-                      <circle cx={cx} cy={cy} r="2.4" fill="none" stroke="rgba(245,130,69,0.32)" strokeWidth="0.28" />
-                    </g>
-                  ))}
+                  <circle cx="50" cy="62" r="0.95" fill="rgba(245,130,69,0.85)" />
+                  <circle cx="50" cy="62" r="2.3" fill="none" stroke="rgba(245,130,69,0.3)" strokeWidth="0.26" />
                 </svg>
                 {/* Glass reflection + fine noise */}
                 <div
