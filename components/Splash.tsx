@@ -87,17 +87,20 @@ export default function Splash() {
             </button>
           </div>
 
-          {/* Fleet photo, subject fully visible */}
+          {/* Fleet photo, edges faded into the blue field (no hard box) */}
           <div className="hidden lg:block">
-            <div className="relative border border-white/12 shadow-[0_40px_80px_-40px_rgba(0,0,0,0.7)]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/img/hero-fleet.png"
-                alt="EcoFleet service fleet"
-                className="block h-auto w-full object-cover"
-              />
-              <div aria-hidden="true" className="absolute inset-0 ring-1 ring-inset ring-white/10" />
-            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/img/hero-fleet.png"
+              alt="EcoFleet service fleet"
+              className="block h-auto w-full object-cover"
+              style={{
+                WebkitMaskImage:
+                  "radial-gradient(ellipse 68% 66% at 50% 50%, black 38%, transparent 82%)",
+                maskImage:
+                  "radial-gradient(ellipse 68% 66% at 50% 50%, black 38%, transparent 82%)",
+              }}
+            />
           </div>
         </div>
       </div>
