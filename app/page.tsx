@@ -189,26 +189,22 @@ export default function Home() {
         </div>
       </section>
 
-      {/* BENEFITS CHECKLIST (R4: calm light content left, cinematic image right) */}
+      {/* BENEFITS CHECKLIST */}
       <section className="bg-gray">
         <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6 md:py-36">
           <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_1fr]">
             <div>
               <Reveal>
-                <p className="font-display text-xs font-700 uppercase tracking-[0.35em] text-orange sm:text-sm">
-                  Operational Advantage
-                </p>
-                <h2 className="mt-4 font-display text-4xl font-800 tracking-tight text-blue-950 sm:text-6xl">
+                <h2 className="font-display text-4xl font-800 tracking-tight text-blue-950 sm:text-6xl">
                   Why Organizations Choose EcoFleet
                 </h2>
               </Reveal>
               <Reveal delay={150}>
-                {/* Minimal structured checklist: hairlines, light navy tint, small checks */}
-                <ul className="mt-12 divide-y divide-charcoal/10 border-y border-charcoal/10">
+                <ul className="mt-10 grid gap-4 sm:grid-cols-2">
                   {BENEFITS.map((b) => (
-                    <li key={b} className="flex items-center gap-4 bg-blue/[0.025] px-4 py-5">
-                      <span className="flex h-6 w-6 flex-none items-center justify-center text-orange">
-                        <Icon name="check" className="h-4 w-4" />
+                    <li key={b} className="flex items-center gap-3.5 border border-charcoal/10 bg-white px-5 py-4">
+                      <span className="flex h-8 w-8 flex-none items-center justify-center bg-orange text-white">
+                        <Icon name="check" className="h-4.5 w-4.5" />
                       </span>
                       <span className="font-display text-base font-700 text-charcoal">{b}</span>
                     </li>
@@ -217,29 +213,11 @@ export default function Home() {
               </Reveal>
             </div>
             <Reveal delay={250}>
-              {/* Cinematic treatment: navy grade, tamed highlights, hard square
-                  edges, thin orange edge detail where the photo meets the page. */}
-              <div className="relative shadow-[0_40px_80px_-35px_rgba(14,38,71,0.5)]">
+              <div className="relative border border-charcoal/10 shadow-[0_30px_60px_-30px_rgba(14,38,71,0.35)]">
+                {/* Kept from R4: thin orange edge detail on the photo */}
                 <div aria-hidden="true" className="absolute inset-y-0 left-0 z-10 w-[2px] bg-orange" />
-                <div className="relative overflow-hidden">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="/img/tech-tablet.png"
-                    alt="EcoFleet technician coordinating service in the field"
-                    className="block h-auto w-full object-cover"
-                    style={{ filter: "saturate(0.82) contrast(1.03)" }}
-                  />
-                  {/* Navy color grade (~12%), heavier at the bright sky */}
-                  <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: "rgba(14,38,71,0.12)" }} />
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 mix-blend-multiply"
-                    style={{
-                      background:
-                        "linear-gradient(to bottom, rgba(14,38,71,0.38) 0%, rgba(14,38,71,0.08) 38%, transparent 60%)",
-                    }}
-                  />
-                </div>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/img/tech-tablet.png" alt="EcoFleet technician coordinating service in the field" className="block h-auto w-full object-cover" />
               </div>
             </Reveal>
           </div>
