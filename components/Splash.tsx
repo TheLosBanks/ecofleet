@@ -12,6 +12,8 @@ export default function Splash() {
   // null = undecided (avoids a flash while sessionStorage is read)
   const [show, setShow] = useState<boolean | null>(null);
   const [leaving, setLeaving] = useState(false);
+  // Tiny pointer parallax on the art panel (premium, restrained).
+  const [par, setPar] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
     try {
@@ -87,14 +89,24 @@ export default function Splash() {
             </button>
           </div>
 
-          {/* Fleet photo, edges faded into the blue field (no hard box) */}
-          <div className="hidden lg:block">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/img/hero-fleet.png"
-              alt="EcoFleet service fleet"
-              className="block h-auto w-full object-cover"
+          {/* Art panel: cinematic dusk shot, feathered edges, telemetry overlay,
+              glass sheen, tiny pointer parallax. */}
+          <div
+            className="hidden lg:block"
+            onMouseMove={(e) => {
+              const r = e.currentTarget.getBoundingClientRect();
+              setPar({
+                x: ((e.clientX - r.left) / r.width - 0.5) * 10,
+                y: ((e.clientY - r.top) / r.height - 0.5) * 8,
+              });
+            }}
+            onMouseLeave={() => setPar({ x: 0, y: 0 })}
+          >
+            <div
+              className="relative"
               style={{
+                transform: `translate3d(${par.x}px, ${par.y}px, 0)`,
+                transition: "transform 0.35s ease-out",
                 // Rectangular feather: fade all four edges, keep the box shape.
                 WebkitMaskImage:
                   "linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 14%, black 86%, transparent 100%)",
@@ -103,7 +115,56 @@ export default function Splash() {
                   "linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 14%, black 86%, transparent 100%)",
                 maskComposite: "intersect",
               }}
-            />
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/img/hero-dusk.png"
+                alt="EcoFleet vehicle at a fleet facility at dusk"
+                className="block h-auto w-full object-cover"
+              />
+              {/* Subtle fleet-route / telemetry overlay */}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 100 100"
+                preserveAspectRatio="none"
+                className="pointer-events-none absolute inset-0 h-full w-full opacity-45"
+              >
+                <path
+                  d="M8 78 C 26 70, 34 58, 46 55 S 70 47, 90 30"
+                  fill="none"
+                  stroke="rgba(245,130,69,0.55)"
+                  strokeWidth="0.45"
+                  strokeDasharray="2.2 1.6"
+                />
+                <path
+                  d="M12 88 C 30 84, 52 74, 63 65 S 84 50, 94 44"
+                  fill="none"
+                  stroke="rgba(255,255,255,0.28)"
+                  strokeWidth="0.35"
+                  strokeDasharray="1.4 1.8"
+                />
+                {[
+                  [8, 78],
+                  [46, 55],
+                  [90, 30],
+                  [63, 65],
+                ].map(([cx, cy], i) => (
+                  <g key={i}>
+                    <circle cx={cx} cy={cy} r="1.15" fill="rgba(245,130,69,0.9)" />
+                    <circle cx={cx} cy={cy} r="2.6" fill="none" stroke="rgba(245,130,69,0.35)" strokeWidth="0.3" />
+                  </g>
+                ))}
+              </svg>
+              {/* Glass sheen */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  background:
+                    "linear-gradient(115deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.02) 28%, transparent 45%)",
+                }}
+              />
+            </div>
           </div>
         </div>
       </div>
