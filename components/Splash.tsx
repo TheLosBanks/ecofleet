@@ -59,6 +59,15 @@ export default function Splash() {
         className="absolute inset-0"
         style={{ background: "radial-gradient(ellipse 55% 45% at 32% 46%, rgba(31,76,143,0.55) 0%, transparent 70%)" }}
       />
+      {/* Fine grain over the navy field */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 opacity-[0.04]"
+        style={{
+          backgroundImage:
+            "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E\")",
+        }}
+      />
 
       <div className="relative mx-auto flex h-full max-w-7xl items-center px-6 sm:px-10">
         <div className="grid w-full items-center gap-12 lg:grid-cols-[1.05fr_1fr]">
@@ -89,15 +98,17 @@ export default function Splash() {
             </button>
           </div>
 
-          {/* Art panel: cinematic dusk shot, feathered edges, telemetry overlay,
-              glass sheen, tiny pointer parallax. */}
+          {/* Art panel (Hermes spec): one hero vehicle at dusk, thin warm-gray
+              border, slight bleed outside the column, navy-graded, telemetry
+              layer, orange accent overlapping the edge, slow parallax + hover
+              scale. */}
           <div
-            className="hidden lg:block"
+            className="group hidden lg:block lg:-my-8 lg:-mr-10 xl:-mr-16"
             onMouseMove={(e) => {
               const r = e.currentTarget.getBoundingClientRect();
               setPar({
-                x: ((e.clientX - r.left) / r.width - 0.5) * 10,
-                y: ((e.clientY - r.top) / r.height - 0.5) * 8,
+                x: ((e.clientX - r.left) / r.width - 0.5) * 6,
+                y: ((e.clientY - r.top) / r.height - 0.5) * 5,
               });
             }}
             onMouseLeave={() => setPar({ x: 0, y: 0 })}
@@ -106,64 +117,72 @@ export default function Splash() {
               className="relative"
               style={{
                 transform: `translate3d(${par.x}px, ${par.y}px, 0)`,
-                transition: "transform 0.35s ease-out",
-                // Rectangular feather: fade all four edges, keep the box shape.
-                WebkitMaskImage:
-                  "linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 14%, black 86%, transparent 100%)",
-                WebkitMaskComposite: "source-in",
-                maskImage:
-                  "linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 14%, black 86%, transparent 100%)",
-                maskComposite: "intersect",
+                transition: "transform 0.6s ease-out",
               }}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/img/hero-dusk.png"
-                alt="EcoFleet vehicle at a fleet facility at dusk"
-                className="block h-auto w-full object-cover"
-              />
-              {/* Subtle fleet-route / telemetry overlay */}
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 100 100"
-                preserveAspectRatio="none"
-                className="pointer-events-none absolute inset-0 h-full w-full opacity-45"
-              >
-                <path
-                  d="M8 78 C 26 70, 34 58, 46 55 S 70 47, 90 30"
-                  fill="none"
-                  stroke="rgba(245,130,69,0.55)"
-                  strokeWidth="0.45"
-                  strokeDasharray="2.2 1.6"
+              {/* Orange brand accent overlapping the image edge */}
+              <div aria-hidden="true" className="absolute -left-7 top-14 z-10 h-[3px] w-28 bg-orange" />
+
+              <div className="relative overflow-hidden border border-[#d8d2c6]/25 shadow-[0_60px_110px_-45px_rgba(0,0,0,0.85)]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/img/hero-dusk-close.png"
+                  alt="EcoFleet vehicle at a fleet facility at dusk"
+                  className="block h-auto w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                  style={{ filter: "saturate(0.85) contrast(1.04)" }}
                 />
-                <path
-                  d="M12 88 C 30 84, 52 74, 63 65 S 84 50, 94 44"
-                  fill="none"
-                  stroke="rgba(255,255,255,0.28)"
-                  strokeWidth="0.35"
-                  strokeDasharray="1.4 1.8"
+                {/* Navy shadow grade */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 mix-blend-multiply"
+                  style={{
+                    background:
+                      "linear-gradient(to top, rgba(14,38,71,0.5) 0%, rgba(14,38,71,0.12) 45%, transparent 70%)",
+                  }}
                 />
-                {[
-                  [8, 78],
-                  [46, 55],
-                  [90, 30],
-                  [63, 65],
-                ].map(([cx, cy], i) => (
-                  <g key={i}>
-                    <circle cx={cx} cy={cy} r="1.15" fill="rgba(245,130,69,0.9)" />
-                    <circle cx={cx} cy={cy} r="2.6" fill="none" stroke="rgba(245,130,69,0.35)" strokeWidth="0.3" />
-                  </g>
-                ))}
-              </svg>
-              {/* Glass sheen */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0"
-                style={{
-                  background:
-                    "linear-gradient(115deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.02) 28%, transparent 45%)",
-                }}
-              />
+                {/* Telemetry layer: one route, a few nodes. Restrained. */}
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 100 100"
+                  preserveAspectRatio="none"
+                  className="pointer-events-none absolute inset-0 h-full w-full opacity-50"
+                >
+                  <path
+                    d="M6 80 C 24 72, 38 60, 52 55 S 78 44, 94 32"
+                    fill="none"
+                    stroke="rgba(245,130,69,0.55)"
+                    strokeWidth="0.4"
+                    strokeDasharray="2.1 1.7"
+                  />
+                  {[
+                    [6, 80],
+                    [52, 55],
+                    [94, 32],
+                  ].map(([cx, cy], i) => (
+                    <g key={i}>
+                      <circle cx={cx} cy={cy} r="1" fill="rgba(245,130,69,0.9)" />
+                      <circle cx={cx} cy={cy} r="2.4" fill="none" stroke="rgba(245,130,69,0.32)" strokeWidth="0.28" />
+                    </g>
+                  ))}
+                </svg>
+                {/* Glass reflection + fine noise */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    background:
+                      "linear-gradient(115deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.02) 26%, transparent 44%)",
+                  }}
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 opacity-[0.05]"
+                  style={{
+                    backgroundImage:
+                      "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E\")",
+                  }}
+                />
+              </div>
             </div>
           </div>
         </div>
