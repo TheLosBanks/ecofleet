@@ -59,7 +59,9 @@ export default function Home() {
       <section className="relative isolate overflow-hidden bg-blue-950 text-white">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/img/hero-fleet.png" alt="" aria-hidden="true" className="absolute inset-0 -z-10 h-full w-full object-cover" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-blue-950/95 via-blue-950/85 to-blue-950/35" />
+        {/* R4: lighter overlay so the fleet photo reads at full strength on the
+            right; left stays dark enough for text. */}
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-blue-950/95 via-blue-950/55 to-blue-950/5" />
         <div className="mx-auto max-w-7xl px-4 py-28 sm:px-6 md:py-44">
           <div className="max-w-3xl">
             <Reveal>
