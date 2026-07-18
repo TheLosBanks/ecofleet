@@ -123,38 +123,12 @@ export default function Splash() {
               {/* Orange brand accent overlapping the image edge */}
               <div aria-hidden="true" className="absolute -left-7 top-14 z-10 h-[3px] w-28 bg-orange" />
 
-              {/* Hairline edges only where the image stays hard (top/right);
-                  left/bottom melt into the navy via the mask below. */}
-              <div aria-hidden="true" className="absolute inset-x-6 top-0 z-10 h-px bg-[#d8d2c6]/25" />
-              <div aria-hidden="true" className="absolute inset-y-6 right-0 z-10 w-px bg-[#d8d2c6]/25" />
-
-              <div
-                className="relative overflow-hidden"
-                style={{
-                  // Soft fade into the navy on the LEFT and BOTTOM only.
-                  WebkitMaskImage:
-                    "linear-gradient(to right, transparent 0%, black 16%), linear-gradient(to top, transparent 0%, black 16%)",
-                  WebkitMaskComposite: "source-in",
-                  maskImage:
-                    "linear-gradient(to right, transparent 0%, black 16%), linear-gradient(to top, transparent 0%, black 16%)",
-                  maskComposite: "intersect",
-                }}
-              >
+              <div className="relative overflow-hidden border border-[#d8d2c6]/25 shadow-[0_60px_110px_-45px_rgba(0,0,0,0.85)]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/img/hero-dusk-close.png"
                   alt="EcoFleet vehicle at a fleet facility at dusk"
                   className="block h-auto w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
-                  style={{ filter: "saturate(0.85) contrast(1.04)" }}
-                />
-                {/* Navy shadow grade */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 mix-blend-multiply"
-                  style={{
-                    background:
-                      "linear-gradient(to top, rgba(14,38,71,0.5) 0%, rgba(14,38,71,0.12) 45%, transparent 70%)",
-                  }}
                 />
                 {/* Telemetry: a single quiet signal */}
                 <svg
