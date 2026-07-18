@@ -123,7 +123,23 @@ export default function Splash() {
               {/* Orange brand accent overlapping the image edge */}
               <div aria-hidden="true" className="absolute -left-7 top-14 z-10 h-[3px] w-28 bg-orange" />
 
-              <div className="relative overflow-hidden border border-[#d8d2c6]/25 shadow-[0_60px_110px_-45px_rgba(0,0,0,0.85)]">
+              {/* Hairlines only on the hard edges (top/right) */}
+              <div aria-hidden="true" className="absolute inset-x-6 top-0 z-10 h-px bg-[#d8d2c6]/25" />
+              <div aria-hidden="true" className="absolute inset-y-6 right-0 z-10 w-px bg-[#d8d2c6]/25" />
+
+              <div
+                className="relative overflow-hidden"
+                style={{
+                  // Soft fade into the navy on the LEFT and BOTTOM; image
+                  // itself stays full-strength (no grade, no desaturation).
+                  WebkitMaskImage:
+                    "linear-gradient(to right, transparent 0%, black 16%), linear-gradient(to top, transparent 0%, black 16%)",
+                  WebkitMaskComposite: "source-in",
+                  maskImage:
+                    "linear-gradient(to right, transparent 0%, black 16%), linear-gradient(to top, transparent 0%, black 16%)",
+                  maskComposite: "intersect",
+                }}
+              >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/img/hero-dusk-close.png"
