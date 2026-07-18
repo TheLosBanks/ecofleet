@@ -95,10 +95,13 @@ export default function Splash() {
               alt="EcoFleet service fleet"
               className="block h-auto w-full object-cover"
               style={{
+                // Rectangular feather: fade all four edges, keep the box shape.
                 WebkitMaskImage:
-                  "radial-gradient(ellipse 68% 66% at 50% 50%, black 38%, transparent 82%)",
+                  "linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 14%, black 86%, transparent 100%)",
+                WebkitMaskComposite: "source-in",
                 maskImage:
-                  "radial-gradient(ellipse 68% 66% at 50% 50%, black 38%, transparent 82%)",
+                  "linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 14%, black 86%, transparent 100%)",
+                maskComposite: "intersect",
               }}
             />
           </div>
