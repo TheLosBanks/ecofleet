@@ -22,9 +22,17 @@ export default function SolutionsPage() {
     <main>
       <PageHero
         eyebrow="Solutions"
-        title="One System. Multiple Solutions."
-        subtitle="Fleet operations are rarely solved by one service alone. The EcoFleet System™ integrates washing, maintenance, operational support, reporting, and strategic guidance into one coordinated framework."
+        title="Fleet Operations That Simply Work."
+        subtitle="Your team shouldn't spend every day coordinating vendors, chasing repairs, or wondering what's happening across the fleet. EcoFleet becomes an extension of your operation, bringing maintenance, fueling, washing, warranty support, consulting, and operational intelligence together so your team can focus on running the business instead of managing the process."
       />
+      <div className="mx-auto max-w-4xl px-4 pt-16 sm:px-6 md:pt-20">
+        <Reveal>
+          <div className="relative border border-charcoal/10 shadow-[0_30px_60px_-30px_rgba(14,38,71,0.35)]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/img/dispatch.png" alt="EcoFleet dispatch and operations team" className="block h-auto w-full object-cover" />
+          </div>
+        </Reveal>
+      </div>
       <div className="mx-auto max-w-4xl px-4 py-20 sm:px-6 md:py-28">
         {SYSTEM.map((s, i) => (
           <Reveal key={s.key}>

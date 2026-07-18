@@ -4,9 +4,9 @@ import { useEffect, useState } from "react";
 import Logo from "./Logo";
 
 /**
- * R2 splash: a premium, minimalist full-screen introduction shown once per
- * session before the site. Blue-Ink field, centered logo, subtle animated dot
- * pattern, no navigation, a single CTA. Grant Thornton-style pacing.
+ * R3 splash (Kristin): keep the gate, but stop stacking the logo directly on
+ * the headline. Split layout: brand column left with generous spacing, fleet
+ * photo right with the subject fully visible, CTA reads "Let's Go".
  */
 export default function Splash() {
   // null = undecided (avoids a flash while sessionStorage is read)
@@ -35,7 +35,7 @@ export default function Splash() {
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-blue-950 text-white"
+      className="fixed inset-0 z-[100] overflow-hidden bg-blue-950 text-white"
       style={{
         opacity: leaving ? 0 : 1,
         transition: "opacity 0.9s ease",
@@ -51,36 +51,55 @@ export default function Splash() {
           animation: "ef-drift 60s linear infinite",
         }}
       />
-      {/* Soft radial glow behind the lockup */}
+      {/* Soft radial glow */}
       <div
         aria-hidden="true"
         className="absolute inset-0"
-        style={{ background: "radial-gradient(ellipse 55% 45% at 50% 44%, rgba(31,76,143,0.55) 0%, transparent 70%)" }}
+        style={{ background: "radial-gradient(ellipse 55% 45% at 32% 46%, rgba(31,76,143,0.55) 0%, transparent 70%)" }}
       />
 
-      <div className="relative mx-auto max-w-3xl px-6 text-center">
-        <div className="flex justify-center">
-          <Logo light className="h-16 sm:h-20" />
+      <div className="relative mx-auto flex h-full max-w-7xl items-center px-6 sm:px-10">
+        <div className="grid w-full items-center gap-12 lg:grid-cols-[1.05fr_1fr]">
+          {/* Brand column */}
+          <div className="text-center lg:text-left">
+            <div className="flex justify-center lg:justify-start">
+              <Logo light className="h-12 sm:h-14" />
+            </div>
+            <p className="mt-12 font-display text-xs font-700 uppercase tracking-[0.35em] text-orange sm:text-sm">
+              Fleet Operations Partner
+            </p>
+            <h1 className="mt-5 font-display text-5xl font-800 leading-[1.04] tracking-tight sm:text-6xl xl:text-7xl">
+              Fleet Operations,
+              <br />
+              Simplified.
+            </h1>
+            <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg lg:mx-0">
+              Fleet operations shouldn&apos;t require managing a dozen vendors.
+              EcoFleet brings maintenance, fueling, washing, operational support,
+              and fleet intelligence together under one trusted partner.
+            </p>
+            <button
+              onClick={enter}
+              className="group mt-10 inline-flex items-center gap-3 bg-orange px-10 py-4 font-display text-sm font-700 uppercase tracking-[0.25em] transition hover:bg-orange-600"
+            >
+              Let&apos;s Go
+              <span aria-hidden="true" className="transition-transform group-hover:translate-x-1.5">&rarr;</span>
+            </button>
+          </div>
+
+          {/* Fleet photo, subject fully visible */}
+          <div className="hidden lg:block">
+            <div className="relative border border-white/12 shadow-[0_40px_80px_-40px_rgba(0,0,0,0.7)]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/img/hero-fleet.png"
+                alt="EcoFleet service fleet"
+                className="block h-auto w-full object-cover"
+              />
+              <div aria-hidden="true" className="absolute inset-0 ring-1 ring-inset ring-white/10" />
+            </div>
+          </div>
         </div>
-        <p className="mt-8 font-display text-xs font-700 uppercase tracking-[0.35em] text-orange sm:text-sm">
-          Fleet Operations Partner
-        </p>
-        <h1 className="mt-6 font-display text-5xl font-800 leading-[1.04] tracking-tight sm:text-7xl">
-          Fleet Operations,
-          <br />
-          Simplified.
-        </h1>
-        <p className="mx-auto mt-7 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg">
-          Helping organizations simplify, manage, and optimize complex fleet
-          operations through one integrated operational system.
-        </p>
-        <button
-          onClick={enter}
-          className="group mt-12 inline-flex items-center gap-3 border border-white/30 px-9 py-4 font-display text-sm font-700 uppercase tracking-[0.25em] transition hover:border-orange hover:bg-orange"
-        >
-          Enter Site
-          <span aria-hidden="true" className="transition-transform group-hover:translate-x-1.5">&rarr;</span>
-        </button>
       </div>
     </div>
   );

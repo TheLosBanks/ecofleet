@@ -82,11 +82,12 @@ export const METRICS = [
   "Program Performance",
 ] as const;
 
+// R3 (Kristin): exact six industries, each with an icon key.
 export const INDUSTRIES = [
-  { name: "Airports & Aviation", body: "Mission-critical environments where uptime, appearance, and continuity matter." },
-  { name: "Healthcare Systems", body: "Transportation operations supporting patient care and facility performance." },
-  { name: "Higher Education", body: "Fleet systems serving students, faculty, and visitors across campus." },
-  { name: "Municipal & Government", body: "Public-sector fleets requiring accountability, efficiency, and consistency." },
-  { name: "Hospitality Operations", body: "Guest-facing transportation where vehicle readiness shapes the experience." },
-  { name: "Commercial Operations", body: "Scalable support for growing commercial transportation environments." },
+  { icon: "plane", name: "Airports & Aviation", body: "Mission-critical environments where uptime, appearance, and continuity matter." },
+  { icon: "city", name: "Municipal & Public Works", body: "Public-sector fleets requiring accountability, efficiency, and consistency." },
+  { icon: "health", name: "Healthcare Systems", body: "Transportation operations supporting patient care and facility performance." },
+  { icon: "grad", name: "Higher Education", body: "Fleet systems serving students, faculty, and visitors across campus." },
+  { icon: "parking", name: "Parking & Mobility", body: "Shuttle and mobility operations where reliability shapes every trip." },
+  { icon: "building", name: "Commercial Real Estate", body: "Property and facilities fleets that keep portfolios running smoothly." },
 ] as const;

@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
+import { Icon } from "@/components/Icons";
 import { INDUSTRIES } from "@/lib/brand";
 
 export const metadata: Metadata = {
   title: "Industries",
-  description: "EcoFleet delivers scalable support models tailored to the operational realities of airports, healthcare, higher education, municipal, hospitality, and commercial fleets.",
+  description: "EcoFleet delivers scalable support models tailored to the operational realities of airports, municipal, healthcare, higher education, parking, and commercial real estate fleets.",
 };
 
 export default function IndustriesPage() {
@@ -17,12 +18,23 @@ export default function IndustriesPage() {
         title="Operational Support Built for Complex Environments."
         subtitle="Every industry has unique transportation challenges. EcoFleet delivers scalable support models tailored to the operational realities of each environment."
       />
+      <div className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 md:pt-20">
+        <Reveal>
+          <div className="relative border border-charcoal/10 shadow-[0_30px_60px_-30px_rgba(14,38,71,0.35)]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/img/airport-shuttle.png" alt="Airport shuttle operations" className="block max-h-[420px] w-full object-cover" />
+          </div>
+        </Reveal>
+      </div>
       <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 md:py-28">
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {INDUSTRIES.map((ind, i) => (
             <Reveal key={ind.name} delay={i * 100} className="h-full">
               <div className="h-full border-t-2 border-blue bg-white p-8 transition-shadow duration-500 hover:shadow-[0_24px_50px_-24px_rgba(14,38,71,0.35)]">
-                <h2 className="font-display text-xl font-700 text-blue-950">{ind.name}</h2>
+                <span className="flex h-11 w-11 items-center justify-center bg-blue/8 text-blue">
+                  <Icon name={ind.icon} className="h-6 w-6" />
+                </span>
+                <h2 className="mt-5 font-display text-xl font-700 text-blue-950">{ind.name}</h2>
                 <p className="mt-3 text-sm leading-relaxed text-charcoal/70">{ind.body}</p>
               </div>
             </Reveal>
