@@ -166,6 +166,9 @@ export default function Home() {
         <div className="grid items-center gap-14 lg:grid-cols-2">
           <Reveal className="order-2 lg:order-1">
             <div className="relative border border-charcoal/10 shadow-[0_30px_60px_-30px_rgba(14,38,71,0.35)]">
+              {/* Orange accent on the RIGHT edge (mirrors the left-edge line on
+                  the Why-Organizations photo; sits toward the text column). */}
+              <div aria-hidden="true" className="absolute inset-y-0 right-0 z-10 w-[2px] bg-orange" />
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/img/ops-intel.png" alt="Fleet manager reviewing operational dashboards" className="block h-auto w-full object-cover" />
             </div>
