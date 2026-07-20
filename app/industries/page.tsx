@@ -22,7 +22,10 @@ export default function IndustriesPage() {
         <Reveal>
           <div className="relative border border-charcoal/10 shadow-[0_30px_60px_-30px_rgba(14,38,71,0.35)]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/img/airport-shuttle.png" alt="Airport shuttle operations" className="block max-h-[420px] w-full object-cover" />
+            {/* Height-capped banner: bias the crop toward the lower 2/3 so the
+                shuttle (wheels included) stays visible on wide screens — the
+                sky absorbs the crop instead of the subject. */}
+            <img src="/img/airport-shuttle.png" alt="Airport shuttle operations" className="block max-h-[480px] w-full object-cover object-[center_72%]" />
           </div>
         </Reveal>
       </div>
