@@ -58,7 +58,7 @@ export default function Home() {
       {/* HERO */}
       <section className="relative isolate overflow-hidden bg-blue-950 text-white">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/img/hero-fleet.png" alt="" aria-hidden="true" className="absolute inset-0 -z-10 h-full w-full object-cover" />
+        <img src="/img/ops-intel.jpg" alt="" aria-hidden="true" className="absolute inset-0 -z-10 h-full w-full object-cover" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-blue-950/95 via-blue-950/85 to-blue-950/35" />
         <div className="mx-auto max-w-7xl px-4 py-28 sm:px-6 md:py-44">
           <div className="max-w-3xl">
@@ -170,7 +170,7 @@ export default function Home() {
                   the Why-Organizations photo; sits toward the text column). */}
               <div aria-hidden="true" className="absolute inset-y-0 right-0 z-10 w-[2px] bg-orange" />
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/img/ops-intel.png" alt="Fleet manager reviewing operational dashboards" className="block h-auto w-full object-cover" />
+              <img src="/img/utility-vans.jpg" alt="EcoFleet vehicles staged and ready for dispatch" className="block h-auto w-full object-cover" />
             </div>
           </Reveal>
           <div className="order-1 lg:order-2">
@@ -220,7 +220,7 @@ export default function Home() {
                 {/* Kept from R4: thin orange edge detail on the photo */}
                 <div aria-hidden="true" className="absolute inset-y-0 left-0 z-10 w-[2px] bg-orange" />
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/img/tech-tablet.png" alt="EcoFleet technician coordinating service in the field" className="block h-auto w-full object-cover" />
+                <img src="/img/tech-tablet.jpg" alt="EcoFleet technician performing preventive maintenance" className="block h-auto w-full object-cover" />
               </div>
             </Reveal>
           </div>
@@ -260,7 +260,7 @@ export default function Home() {
             <div className="mt-8 grid overflow-hidden border border-charcoal/10 bg-white lg:grid-cols-[1fr_1.15fr]">
               <div className="relative min-h-[260px]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/img/utility-vans.png" alt="" className="absolute inset-0 h-full w-full object-cover" />
+                <img src="/img/hero-fleet.jpg" alt="" className="absolute inset-0 h-full w-full object-cover" />
               </div>
               <div className="p-9 sm:p-12">
                 <p className="font-display text-xs font-700 uppercase tracking-[0.25em] text-blue">Operational Insights</p>

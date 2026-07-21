@@ -42,7 +42,7 @@ export default function ResourcesPage() {
           <div className="mt-16 grid overflow-hidden border border-charcoal/10 bg-white lg:grid-cols-[1fr_1.2fr]">
             <div className="relative min-h-[240px]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/img/utility-vans.png" alt="" className="absolute inset-0 h-full w-full object-cover" />
+              <img src="/img/utility-vans.jpg" alt="" className="absolute inset-0 h-full w-full object-cover" />
             </div>
             <div className="p-9 sm:p-12">
               <p className="font-display text-xs font-700 uppercase tracking-[0.25em] text-blue">Featured · Operational Insights</p>
