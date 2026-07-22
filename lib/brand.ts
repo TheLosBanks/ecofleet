@@ -13,7 +13,7 @@ export const BRAND = {
   email: "hello@ecofleet.com",
 } as const;
 
-export const SITE_URL = "https://ecofleet-mockup.vercel.app";
+export const SITE_URL = "https://ecofleetusa.com";
 
 // Official palette (exact hex from the guidelines).
 export const COLORS = {
