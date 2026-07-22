@@ -10,7 +10,7 @@ export const BRAND = {
   // Placeholders: swap for real details when the client provides them.
   phone: "(555) 555-0100",
   phoneHref: "tel:+15555550100",
-  email: "hello@ecofleet.com",
+  email: "Kristin@ecofleetusa.com",
 } as const;
 
 export const SITE_URL = "https://ecofleetusa.com";
