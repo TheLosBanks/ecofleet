@@ -29,10 +29,6 @@ export default function ContactPage() {
               </p>
               <dl className="mt-9 space-y-5 text-sm">
                 <div>
-                  <dt className="font-display font-700 uppercase tracking-[0.18em] text-orange">Phone</dt>
-                  <dd className="mt-1"><a href={BRAND.phoneHref} className="font-semibold text-blue hover:underline">{BRAND.phone}</a></dd>
-                </div>
-                <div>
                   <dt className="font-display font-700 uppercase tracking-[0.18em] text-orange">Email</dt>
                   <dd className="mt-1"><a href={`mailto:${BRAND.email}`} className="font-semibold text-blue hover:underline">{BRAND.email}</a></dd>
                 </div>

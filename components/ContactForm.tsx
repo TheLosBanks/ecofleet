@@ -29,9 +29,7 @@ export default function ContactForm() {
       <div className="border border-blue/20 bg-gray p-8 text-center">
         <p className="font-display text-2xl font-800 tracking-tight text-blue-950">Thank you.</p>
         <p className="mt-3 text-charcoal/70">
-          We&apos;ve received your message and will reach out to learn about your
-          operation. For anything time-sensitive, call{" "}
-          <a href={BRAND.phoneHref} className="font-bold text-blue">{BRAND.phone}</a>.
+          We&apos;ve received your message and will reach out to learn about your operation.
         </p>
       </div>
     );
@@ -100,7 +98,7 @@ export default function ContactForm() {
       </button>
       {status === "error" && (
         <p className="text-center text-sm font-semibold text-red-600">
-          Something went wrong. Please call {BRAND.phone} instead.
+          Something went wrong. Please email {BRAND.email} directly.
         </p>
       )}
     </form>
