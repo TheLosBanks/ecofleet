@@ -29,7 +29,6 @@ export default function Footer() {
               <li key={s.key}><Link href="/solutions" className="hover:text-orange">{s.key}</Link></li>
             ))}
           </ul>
-          <a href={`mailto:${BRAND.email}`} className="mt-5 inline-block font-bold text-orange hover:underline">{BRAND.email}</a>
         </div>
       </div>
       <div className="border-t border-white/10 py-5">

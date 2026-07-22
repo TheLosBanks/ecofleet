@@ -27,12 +27,6 @@ export default function ContactPage() {
                 evaluate your operation and build a scalable support model around
                 your goals.
               </p>
-              <dl className="mt-9 space-y-5 text-sm">
-                <div>
-                  <dt className="font-display font-700 uppercase tracking-[0.18em] text-orange">Email</dt>
-                  <dd className="mt-1"><a href={`mailto:${BRAND.email}`} className="font-semibold text-blue hover:underline">{BRAND.email}</a></dd>
-                </div>
-              </dl>
             </div>
           </Reveal>
           <Reveal delay={150}>

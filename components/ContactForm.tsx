@@ -98,7 +98,7 @@ export default function ContactForm() {
       </button>
       {status === "error" && (
         <p className="text-center text-sm font-semibold text-red-600">
-          Something went wrong. Please email {BRAND.email} directly.
+          Something went wrong. Please try again or reach out directly.
         </p>
       )}
     </form>
