@@ -23,13 +23,11 @@ export const metadata: Metadata = {
     siteName: BRAND.name,
     title: "EcoFleet | Fleet Operations, Simplified.",
     description: BRAND.promise,
-    images: [{ url: "/img/ops-intel.jpg", width: 1200, height: 630, alt: "EcoFleet — Fleet Operations, Simplified." }],
   },
   twitter: {
     card: "summary_large_image",
     title: "EcoFleet | Fleet Operations, Simplified.",
     description: BRAND.promise,
-    images: ["/img/ops-intel.jpg"],
   },
   robots: { index: true, follow: true },
 };
