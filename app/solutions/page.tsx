@@ -29,7 +29,7 @@ export default function SolutionsPage() {
         <Reveal>
           <div className="relative border border-charcoal/10 shadow-[0_30px_60px_-30px_rgba(14,38,71,0.35)]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/img/dispatch.png" alt="EcoFleet dispatch and operations team" className="block h-auto w-full object-cover" />
+            <img src="/img/dispatch.jpg" alt="EcoFleet airport shuttle fleet operations" className="block h-auto w-full object-cover" />
           </div>
         </Reveal>
       </div>
