@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { BRAND, SITE_URL } from "@/lib/brand";
 import { Analytics } from "@vercel/analytics/next";
+import SiteTracker from "@/components/SiteTracker";
 
 const montserrat = Montserrat({ variable: "--font-montserrat", subsets: ["latin"], weight: ["500", "600", "700", "800"] });
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
@@ -55,6 +56,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <div className="flex-1">{children}</div>
         <Footer />
         <Analytics />
+        <SiteTracker />
       </body>
     </html>
   );

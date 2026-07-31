@@ -61,5 +61,16 @@ export async function POST(request: Request) {
     console.log("[contact] (no email configured)", { name, email, phone, organization, industry, locations, challenge, message });
   }
 
+  // Fire contact_submit event to tracker (best-effort)
+  const crmUrl = process.env.CRM_TRACK_URL;
+  const crmToken = process.env.INGEST_TOKEN;
+  if (crmUrl && crmToken) {
+    fetch(crmUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-ingest-token": crmToken },
+      body: JSON.stringify({ source: "ecofleet", type: "contact_submit" }),
+    }).catch(() => {});
+  }
+
   return NextResponse.json({ ok: true });
 }
