@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BRAND, SYSTEM, INDUSTRIES } from "@/lib/brand";
+import { ARTICLES } from "@/lib/articles";
 import Splash from "@/components/Splash";
 import Reveal from "@/components/Reveal";
 import { Icon } from "@/components/Icons";
@@ -250,34 +251,27 @@ export default function Home() {
         </div>
       </section>
 
-      {/* FEATURED RESOURCE */}
+      {/* INSIGHTS */}
       <section className="bg-gray">
         <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6 md:py-32">
           <Reveal>
-            <p className="font-display text-xs font-700 uppercase tracking-[0.35em] text-orange sm:text-sm">From Our Resources</p>
+            <p className="font-display text-xs font-700 uppercase tracking-[0.35em] text-orange sm:text-sm">Insights</p>
+            <h2 className="mt-3 font-display text-4xl font-800 tracking-tight text-blue-950 sm:text-5xl">From Our Resources</h2>
           </Reveal>
-          <Reveal delay={150}>
-            <div className="mt-8 grid overflow-hidden border border-charcoal/10 bg-white lg:grid-cols-[1fr_1.15fr]">
-              <div className="relative min-h-[260px]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/img/hero-fleet.jpg" alt="" className="absolute inset-0 h-full w-full object-cover" />
-              </div>
-              <div className="p-9 sm:p-12">
-                <p className="font-display text-xs font-700 uppercase tracking-[0.25em] text-blue">Operational Insights</p>
-                <h3 className="mt-4 font-display text-2xl font-800 leading-snug tracking-tight text-blue-950 sm:text-3xl">
-                  Five Signs Your Fleet Has Outgrown the Multi-Vendor Model
-                </h3>
-                <p className="mt-4 max-w-xl text-base leading-relaxed text-charcoal/70">
-                  When admin hours climb and visibility drops, the problem usually
-                  is not your team. It is the model. Here is how leading operators
-                  recognize the tipping point and what they consolidate first.
-                </p>
-                <Link href="/resources" className="mt-7 inline-flex items-center gap-2 font-display text-sm font-700 uppercase tracking-[0.18em] text-blue transition hover:text-orange">
-                  Read Article <span aria-hidden="true">&rarr;</span>
+          <div className="mt-10 grid gap-6 sm:grid-cols-2">
+            {ARTICLES.map((article, i) => (
+              <Reveal key={article.slug} delay={i * 80} className="h-full">
+                <Link href={`/resources/${article.slug}`} className="group flex h-full flex-col border border-charcoal/10 bg-white p-8 transition hover:border-blue">
+                  <p className="font-display text-xs font-700 uppercase tracking-[0.18em] text-blue">{article.category} · {article.readTime}</p>
+                  <h3 className="mt-3 flex-1 font-display text-lg font-800 leading-snug tracking-tight text-blue-950 group-hover:text-blue">{article.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-charcoal/70 line-clamp-3">{article.excerpt}</p>
+                  <p className="mt-5 inline-flex items-center gap-2 font-display text-xs font-700 uppercase tracking-[0.18em] text-orange">
+                    Read Article <span aria-hidden="true">&rarr;</span>
+                  </p>
                 </Link>
-              </div>
-            </div>
-          </Reveal>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
