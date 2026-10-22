@@ -56,6 +56,21 @@ export default function Home() {
     <main>
       <Splash />
 
+      {/* SURVEY RIBBON */}
+      <a
+        href="/2027outlook"
+        target="_blank"
+        rel="noopener"
+        className="group block bg-orange px-4 py-3 text-center text-white transition hover:bg-orange-600 sm:px-6"
+      >
+        <span className="font-display text-xs font-700 uppercase tracking-[0.18em] sm:text-sm">2027 Fleet Operations Outlook</span>
+        <span className="mx-2 hidden sm:inline" aria-hidden="true">|</span>
+        <span className="block text-sm sm:inline">
+          Share your perspective in our industry survey.{" "}
+          <span className="mt-1 block font-semibold underline underline-offset-4 sm:mt-0 sm:inline">Take the survey <span aria-hidden="true">&rarr;</span></span>
+        </span>
+      </a>
+
       {/* HERO */}
       <section className="relative isolate overflow-hidden bg-blue-950 text-white">
         {/* eslint-disable-next-line @next/next/no-img-element */}
