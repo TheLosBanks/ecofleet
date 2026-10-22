@@ -27,6 +27,11 @@ export default function ContactPage() {
                 evaluate your operation and build a scalable support model around
                 your goals.
               </p>
+              <p className="mt-8">
+                <a href="/flyer" target="_blank" rel="noopener" className="inline-flex items-center gap-2 font-display text-sm font-700 uppercase tracking-[0.18em] text-blue transition hover:text-orange">
+                  Download our one-page overview <span aria-hidden="true">&rarr;</span>
+                </a>
+              </p>
             </div>
           </Reveal>
           <Reveal delay={150}>

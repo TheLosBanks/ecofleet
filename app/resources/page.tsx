@@ -43,6 +43,12 @@ export default function ResourcesPage() {
           </Link>
         </Reveal>
 
+        <p className="mt-10 text-center">
+          <a href="/flyer" target="_blank" rel="noopener" className="inline-flex items-center gap-2 font-display text-sm font-700 uppercase tracking-[0.18em] text-blue transition hover:text-orange">
+            Download our one-page overview <span aria-hidden="true">&rarr;</span>
+          </a>
+        </p>
+
         {/* Article grid */}
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {rest.map((article, i) => (
