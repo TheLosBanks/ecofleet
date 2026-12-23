@@ -5,8 +5,8 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/flyer", destination: "/EcoFleet-Sales-Flyer-Digital.pdf", permanent: false },
-      // 2027 Outlook survey is a separate Netlify app; its API calls are relative, so redirect (don't proxy).
-      { source: "/2027outlook", destination: "https://ecofleet-2027-industry-outlook-survey.netlify.app/", permanent: false },
+      // 2027 Outlook survey closed 2026-12-22 at client request; the link is in sent emails, so land on the homepage.
+      { source: "/2027outlook", destination: "/", permanent: false },
     ];
   },
 };
